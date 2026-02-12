@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine? 💝</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            max-width: 500px;
+            position: relative;
+        }
+
+        h1 {
+            color: #ff1493;
+            font-size: 3em;
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .question {
+            font-size: 1.5em;
+            color: #ff69b4;
+            margin-bottom: 40px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+            position: relative;
+            min-height: 100px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.6);
+        }
+
+        #noBtn {
+            background: linear-gradient(135deg, #ddd, #bbb);
+            color: #666;
+            position: absolute;
+            transition: all 0.2s ease;
+        }
+
+        .sad-message {
+            color: #ff1493;
+            font-size: 1.1em;
+            margin-top: 20px;
+            opacity: 0;
+            animation: fadeIn 0.5s forwards;
+            font-style: italic;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .celebration {
+            font-size: 5em;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .success-message {
+            color: #ff1493;
+            font-size: 2em;
+            margin-top: 20px;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff1493;
+            position: absolute;
+            animation: confetti-fall 3s linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💝 Will You Be My Valentine? 💝</h1>
+        <p class="question">I have something important to ask you...</p>
+        
+        <div class="buttons">
+            <button id="yesBtn">Yes! 💕</button>
+            <button id="noBtn">No</button>
+        </div>
+
+        <div id="sadMessages"></div>
+        <div id="success" class="hidden"></div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const sadMessages = document.getElementById('sadMessages');
+        const success = document.getElementById('success');
+        const container = document.querySelector('.container');
+
+        const sadPhrases = [
+            "Please? 🥺",
+            "Are you sure? 😢",
+            "Don't break my heart... 💔",
+            "Think about it again? 🥹",
+            "I'll be so sad... 😭",
+            "Just one chance? 💕",
+            "Pretty please? 🙏",
+            "My heart is breaking... 💔",
+            "You're making me cry... 😿",
+            "I won't give up! 💪",
+            "Please reconsider? 🥺",
+            "I made cookies... 🍪",
+            "Come on... 😔"
+        ];
+
+        let messageCount = 0;
+
+        noBtn.addEventListener('mouseenter', () => {
+            moveButton();
+            showSadMessage();
+        });
+
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveButton();
+            showSadMessage();
+        });
+
+        function moveButton() {
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            
+            const maxX = 200;
+            const maxY = 50;
+            
+            const randomX = Math.random() * maxX - maxX/2;
+            const randomY = Math.random() * maxY - maxY/2;
+            
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        function showSadMessage() {
+            const message = document.createElement('div');
+            message.className = 'sad-message';
+            message.textContent = sadPhrases[messageCount % sadPhrases.length];
+            sadMessages.appendChild(message);
+            messageCount++;
+
+            // Grow the Yes button a bit each time
+            const currentScale = 1 + (messageCount * 0.1);
+            yesBtn.style.transform = `scale(${currentScale})`;
+        }
+
+        yesBtn.addEventListener('click', () => {
+            document.querySelector('h1').classList.add('hidden');
+            document.querySelector('.question').classList.add('hidden');
+            document.querySelector('.buttons').classList.add('hidden');
+            sadMessages.classList.add('hidden');
+            
+            success.classList.remove('hidden');
+            success.innerHTML = `
+                <div class="celebration">🎉💕🎊</div>
+                <div class="success-message">Yay! You made me the happiest! 💝</div>
+                <div class="success-message" style="font-size: 1.3em; margin-top: 20px;">
+                    I can't wait for our Valentine's Day together! 😊
+                </div>
+            `;
+
+            // Create confetti!
+            createConfetti();
+        });
+
+        function createConfetti() {
+            const colors = ['#ff1493', '#ff69b4', '#ff85c1', '#ffc0cb', '#ffb6c1', '#ff1493'];
+            const confettiCount = 100;
+
+            for (let i = 0; i < confettiCount; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = Math.random() * 10 + 5 + 'px';
+                    confetti.style.height = Math.random() * 10 + 5 + 'px';
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    confetti.style.animationDuration = Math.random() * 2 + 2 + 's';
+                    
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 20);
+            }
+        }
+    </script>
+</body>
+</html>
